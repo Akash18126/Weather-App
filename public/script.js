@@ -22,9 +22,7 @@ function getWeather(city) {
     fetch(`/weather?city=${encodeURIComponent(city)}`)
         .then(res => {
             if (!res.ok) {
-                
-                    throw new Error(res.status === 404 ? "City not found" : "Something went wrong, try again");
-                
+                throw new Error(res.status === 404 ? "City not found" : "Something went wrong, try again");
             }
             return res.json();
         })
